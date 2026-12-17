@@ -4,6 +4,7 @@ from drf_yasg import openapi
 from drf_yasg.views import get_schema_view
 from rest_framework import permissions
 
+from home.apps import HomeConfig
 from tracker.apps import TrackerConfig
 from users.apps import UsersConfig
 
@@ -22,6 +23,7 @@ schema_view = get_schema_view(
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("", include("home:urls", namespace=HomeConfig.name)),
     path("users/", include("users.urls", namespace=UsersConfig.name)),
     path("tracker/", include("tracker.urls", namespace=TrackerConfig.name)),
     path(

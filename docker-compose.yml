@@ -1,0 +1,84 @@
+services:
+  backend:
+    build: .
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - .:/app
+    env_file:
+      - ./.env
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      static:
+        condition: service_started
+
+  static:
+    build: .
+    command: sh -c "python manage.py collectstatic --noinput "
+    volumes:
+      - static_volume:/app/staticfiles
+
+  db:
+    image: postgres:16
+    env_file:
+      - ./.env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}" ]
+      interval: 5s
+      timeout: 10s
+      retries: 3
+
+  redis:
+    image: redis:7
+    env_file:
+      - ./.env
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: [ "CMD-SHELL", "redis-cli", "ping" ]
+      timeout: 5s
+      interval: 5s
+      retries: 3
+
+  celery:
+    build: .
+    command: sh -c "python -m celery -A config worker --loglevel=info"
+    volumes:
+      - .:/app
+    env_file:
+      - ./.env
+    depends_on:
+      redis:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+      backend:
+        condition: service_started
+
+  celery-beat:
+    build: .
+    command: sh -c "python -m celery -A config beat --loglevel=info"
+    volumes:
+      - .:/app
+    env_file:
+      - ./.env
+    depends_on:
+      redis:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+      backend:
+        condition: service_started
+      celery:
+        condition: service_started
+
+volumes:
+  static_volume:
+  postgres_data:
+  redis_data:
