@@ -57,6 +57,7 @@ jobs:
         run: python manage.py test
 
   linters:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -78,7 +79,7 @@ jobs:
 
   deploy:
     runs-on: ubuntu-latest
-    needs: test
+    needs: [test, linters]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     steps:
