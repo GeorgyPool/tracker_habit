@@ -4,7 +4,6 @@ services:
     command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
     volumes:
       - .:/app
-      - static_volume:/app/staticfiles
     env_file:
       - ./.env
     expose:
@@ -15,7 +14,7 @@ services:
       redis:
         condition: service_healthy
       static:
-        condition: service_started
+        condition: service_completed_successfully
 
   static:
     build: .
@@ -55,7 +54,7 @@ services:
     volumes:
       - redis_data:/data
     healthcheck:
-      test: [ "CMD-SHELL", "redis-cli", "ping" ]
+      test: [ "CMD", "redis-cli", "ping" ]
       timeout: 5s
       interval: 5s
       retries: 3
