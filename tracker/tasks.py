@@ -1,8 +1,10 @@
 from celery import shared_task
 
-from tracker.services import (manager_sends_habit_every_day,
-                              manager_sends_habit_every_tree_days,
-                              manager_sends_habit_every_week)
+from tracker.services import (
+    manager_sends_habit_every_day,
+    manager_sends_habit_every_tree_days,
+    manager_sends_habit_every_week,
+)
 
 
 @shared_task()

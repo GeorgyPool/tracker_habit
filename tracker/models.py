@@ -17,12 +17,7 @@ class Habit(models.Model):
     ]
 
     owner = models.ForeignKey(
-        User,
-        related_name="user_habit",
-        on_delete=models.CASCADE,
-        verbose_name="Пользователь",
-        null=True,
-        blank=True,
+        User, related_name="user_habit", on_delete=models.CASCADE, verbose_name="Пользователь", null=True, blank=True
     )
 
     do = models.CharField(verbose_name="Действие", max_length=100)
@@ -32,10 +27,7 @@ class Habit(models.Model):
     time_zone_habit = models.TimeField(verbose_name="Время на выполнение привычки", blank=True, null=True)
 
     periodic_habit = models.CharField(
-        verbose_name="Периодичность выполнения",
-        choices=PERIODIC_HUBIT_CHOICES,
-        default=every_days,
-        max_length=20,
+        verbose_name="Периодичность выполнения", choices=PERIODIC_HUBIT_CHOICES, default=every_days, max_length=20
     )
 
     place = models.CharField(verbose_name="Место выполнения", max_length=100, null=True, blank=True)
@@ -70,10 +62,7 @@ class AssociatedHabit(models.Model):
     )
 
     habit = models.ForeignKey(
-        Habit,
-        on_delete=models.CASCADE,
-        related_name="associated_habit",
-        verbose_name="Связанная привычка",
+        Habit, on_delete=models.CASCADE, related_name="associated_habit", verbose_name="Связанная привычка"
     )
 
     do = models.CharField(verbose_name="Приятная привычка", max_length=100)

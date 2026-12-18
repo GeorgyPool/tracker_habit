@@ -37,7 +37,6 @@ linters = [
 
 [tool.black]
 line-length = 119
-skip-magic-trailing-comma = true
 exclude = '''
 (
   /(

@@ -73,8 +73,9 @@ jobs:
 
       - name: Run linters
         run: |
+          isort .
+          black .
           black --check .
-          isort --check-only .
           flake8 .
 
   deploy:

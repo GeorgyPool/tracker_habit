@@ -13,23 +13,9 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="AssociatedHabit",
             fields=[
-                (
-                    "id",
-                    models.BigAutoField(
-                        auto_created=True,
-                        primary_key=True,
-                        serialize=False,
-                        verbose_name="ID",
-                    ),
-                ),
-                (
-                    "do",
-                    models.CharField(max_length=100, verbose_name="Приятная привычка"),
-                ),
-                (
-                    "created_at",
-                    models.DateTimeField(auto_now_add=True, verbose_name="Дата создания"),
-                ),
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("do", models.CharField(max_length=100, verbose_name="Приятная привычка")),
+                ("created_at", models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")),
             ],
             options={
                 "verbose_name": "Приятная привычка",
@@ -40,24 +26,12 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name="Habit",
             fields=[
-                (
-                    "id",
-                    models.BigAutoField(
-                        auto_created=True,
-                        primary_key=True,
-                        serialize=False,
-                        verbose_name="ID",
-                    ),
-                ),
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
                 ("do", models.CharField(max_length=100, verbose_name="Действие")),
                 ("time", models.TimeField(verbose_name="Время выполнения")),
                 (
                     "time_zone_habit",
-                    models.TimeField(
-                        blank=True,
-                        null=True,
-                        verbose_name="Время на выполнение привычки",
-                    ),
+                    models.TimeField(blank=True, null=True, verbose_name="Время на выполнение привычки"),
                 ),
                 (
                     "periodic_habit",
@@ -72,37 +46,11 @@ class Migration(migrations.Migration):
                         verbose_name="Периодичность выполнения",
                     ),
                 ),
-                (
-                    "place",
-                    models.CharField(
-                        blank=True,
-                        max_length=100,
-                        null=True,
-                        verbose_name="Место выполнения",
-                    ),
-                ),
-                (
-                    "reward",
-                    models.CharField(
-                        blank=True,
-                        max_length=100,
-                        null=True,
-                        verbose_name="Вознаграждение",
-                    ),
-                ),
-                (
-                    "is_public",
-                    models.BooleanField(default=False, verbose_name="Доступна для просмотра другим"),
-                ),
-                (
-                    "created_at",
-                    models.DateTimeField(auto_now_add=True, verbose_name="Дата создания"),
-                ),
+                ("place", models.CharField(blank=True, max_length=100, null=True, verbose_name="Место выполнения")),
+                ("reward", models.CharField(blank=True, max_length=100, null=True, verbose_name="Вознаграждение")),
+                ("is_public", models.BooleanField(default=False, verbose_name="Доступна для просмотра другим")),
+                ("created_at", models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")),
             ],
-            options={
-                "verbose_name": "Привычка",
-                "verbose_name_plural": "Привычки",
-                "ordering": ["created_at"],
-            },
+            options={"verbose_name": "Привычка", "verbose_name_plural": "Привычки", "ordering": ["created_at"]},
         ),
     ]

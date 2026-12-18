@@ -5,14 +5,12 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
 
-    dependencies = [
-        ("tracker", "0002_initial"),
-    ]
+    dependencies = [("tracker", "0002_initial")]
 
     operations = [
         migrations.AddField(
             model_name="habit",
             name="date_check",
             field=models.DateField(blank=True, null=True, verbose_name="Дата проверки для отправки"),
-        ),
+        )
     ]

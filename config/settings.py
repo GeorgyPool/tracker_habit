@@ -62,9 +62,9 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-            ],
+            ]
         },
-    },
+    }
 ]
 
 WSGI_APPLICATION = "config.wsgi.application"
@@ -87,18 +87,10 @@ DATABASES = {
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
-    },
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
 # Internationalization
@@ -129,23 +121,15 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "users.User"
 REST_FRAMEWORK = {
-    "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.permissions.IsAuthenticated",
-    ],
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_AUTHENTICATION_CLASSES": ("rest_framework_simplejwt.authentication.JWTAuthentication",),
 }
 
-SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=10),
-    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
-}
+SIMPLE_JWT = {"ACCESS_TOKEN_LIFETIME": timedelta(minutes=10), "REFRESH_TOKEN_LIFETIME": timedelta(days=1)}
 
 REDIS_HOST = "127.0.0.1" if os.getenv("DEBUG") == "True" else os.getenv("REDIS_HOST")
 CACHE = {
-    "default": {
-        "BACKEND": "django.core.cache.backends.redis.RedisCache",
-        "LOCAL": f"redis://{REDIS_HOST}:6379/1",
-    }
+    "default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCAL": f"redis://{REDIS_HOST}:6379/1"}
 }
 
 CELERY_BROKER_URL = f"redis://{REDIS_HOST}:6379"
@@ -154,20 +138,11 @@ CELERY_TIMEZONE = TIME_ZONE
 CELERY_TASK_TRACK_STARTED = True
 CELERY_TASK_TIME_LIMIT = 30 * 60
 
-CELERY_BEAT_SCHEDULE = {
-    "send_habit": {
-        "task": "tracker.tasks.send_habit",
-        "schedule": timedelta(minutes=1),
-    },
-}
+CELERY_BEAT_SCHEDULE = {"send_habit": {"task": "tracker.tasks.send_habit", "schedule": timedelta(minutes=1)}}
 
 API_BOT = os.getenv("API_BOT")
 URL_BOT = f"https://api.telegram.org/bot{API_BOT}/sendMessage"
 
-CORS_ALLOWED_ORIGINS = [
-    "http://*",
-]
-CSRF_TRUSTED_ORIGINS = [
-    "https://read-and-write.example.com",
-]
+CORS_ALLOWED_ORIGINS = ["http://*"]
+CSRF_TRUSTED_ORIGINS = ["https://read-and-write.example.com"]
 CORS_ALLOW_ALL_ORIGINS = False
