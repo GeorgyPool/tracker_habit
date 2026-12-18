@@ -2,4 +2,4 @@ from django.views import generic
 
 
 class HomeTemplate(generic.TemplateView):
-    template_name = "home.html"
+    template_name = "home/home.html"

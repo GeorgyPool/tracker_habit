@@ -4,6 +4,7 @@ services:
     command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
     volumes:
       - .:/app
+      - static_volume:/app/staticfiles
     env_file:
       - ./.env
     ports:
@@ -21,6 +22,8 @@ services:
     command: sh -c "python manage.py collectstatic --noinput "
     volumes:
       - static_volume:/app/staticfiles
+    env_file:
+      - ./.env
 
   db:
     image: postgres:16
